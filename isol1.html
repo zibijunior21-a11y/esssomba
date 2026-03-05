@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éco-Rénov - Isolation à 1€</title>
+    
+    <!-- Polices Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#F5811F', /* L'orange exact de votre bouton */
+                            green: '#2A5543',  /* Le vert pour le logo Navbar */
+                        }
+                    },
+                    fontFamily: {
+                        sans:['Inter', 'sans-serif'],
+                        serif:['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-gray-800 antialiased overflow-x-hidden">
+
+   <!-- En-tête / Navbar (Version Fond Blanc) -->
+<header class="w-full bg-white sticky top-0 z-50 shadow-sm relative">
+    <div class="max-w-[1400px] mx-auto px-6 h-[88px] flex items-center justify-between">
+        
+        <!-- Logo (Toujours visible à gauche) -->
+        <a href="#" class="text-brand-green font-serif text-[28px] font-bold tracking-tight">
+            Éco-Rénov
+        </a>
+
+        <!-- BOUTON MENU HAMBURGER (Visible que sur Mobile et Tablette) -->
+        <!-- Apparaît jusqu'à la taille 'lg' -->
+        <button id="btn-menu" class="block lg:hidden text-gray-800 focus:outline-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <!-- Navigation Complète (Liens + Tel + Bouton Eligibilité) -->
+        <!-- Caché sur mobile au départ ("hidden"), s'affiche sous l'en-tête via le script. Sur PC : Flex en ligne ("lg:flex lg:flex-row") -->
+        <nav id="menu-mobile" class="hidden absolute top-[88px] left-0 w-full bg-white shadow-lg border-t border-gray-100 flex-col items-center gap-6 p-6 z-50
+                                     lg:static lg:w-auto lg:shadow-none lg:border-none lg:p-0 lg:flex lg:flex-row lg:justify-center lg:gap-8">
+            
+            <!-- Liens de navigation -->
+            <a href="index.html" class="text-gray-600 hover:text-gray-900 font-medium transition text-base">Accueil</a>
+            <a href="isolation.html" class="text-gray-600 hover:text-gray-900 font-medium transition text-base">Pompe à Chaleur</a>
+            <a href="isol1.html" class="text-gray-600 hover:text-gray-900 font-medium transition text-base">Isolation</a>
+
+            <!-- Barre de séparation sur mobile (Esthétique) -->
+            <div class="w-full h-[1px] bg-gray-200 lg:hidden block"></div>
+
+            <!-- Téléphone -->
+            <div class="flex items-center gap-2 text-gray-600 font-medium text-[15px]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+                    stroke-width="2" stroke="currentColor" class="text-gray-500">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M14.25 9.75v-4.5m0 4.5h4.5m-4.5 0l6-6m-3 18c-8.284 0-15-6.716-15-15V4.5A2.25 2.25 0 014.5 2.25h1.372c.516 0 .966.351 1.091.852l1.106 4.423c.11.44-.054.902-.417 1.173l-1.293.97a1.062 1.062 0 00-.38 1.21 12.035 12.035 0 007.143 7.143c.441.162.928-.004 1.21-.38l.97-1.293a1.125 1.125 0 011.173-.417l4.423 1.106c.5.125.852.575.852 1.091V19.5a2.25 2.25 0 01-2.25 2.25h-2.25z" />
+                </svg>
+                01 23 45 67 89
+            </div>
+
+          
+            
+        </nav>
+    </div>
+</header>
+
+<!-- SCRIPT POUR OUVRIR/FERMER LE MENU SUR MOBILE -->
+<script>
+    const btnMenu = document.getElementById('btn-menu');
+    const menuMobile = document.getElementById('menu-mobile');
+
+    btnMenu.addEventListener('click', () => {
+        // Enlève et remet "hidden" pour ouvrir/fermer, active "flex" pour que tout reste aligné
+        menuMobile.classList.toggle('hidden');
+        menuMobile.classList.toggle('flex');
+    });
+</script>
+
+    <!-- Hero Section ISOLATION -->
+    <main class="relative w-full h-[600px] flex items-center overflow-hidden">
+        
+        <!-- Photo d'arrière-plan de chantier/isolation extérieure -->
+        <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+        
+        <!-- Masque (Overlay) sombre texturé -->
+        <div class="absolute inset-0 bg-[#25433f] opacity-75 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#173a36] via-[#1f3f3c]/90 to-transparent"></div>
+        
+        <!-- Contenu de la zone Hero -->
+        <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 pt-4">
+            <div class="max-w-[700px]">
+                
+                <!-- Petit Badge du haut -->
+                <div class="inline-flex items-center bg-[#F6871F] text-white text-[13px] font-bold py-1.5 px-5 rounded-full mb-6 tracking-wide shadow-sm">
+                    Programme 2026 — Isolation à 1€
+                </div>
+
+                <!-- Grand Titre -->
+                <!-- Adaptation : Contrairement à l'autre titre, celui-ci est fait pour rester aligné de façon assez fluide, avec "1€" fondu au milieu du titre. -->
+                <h1 class="font-serif text-[48px] md:text-[56px] lg:text-[62px] font-bold leading-[1.05] text-white mb-5 tracking-tight">
+                    Isolation à <span class="text-[#F6871F] font-serif font-extrabold font-italic relative top-[-2px]">1€</span> en 2026
+                </h1>
+
+                <!-- Texte Explicatif -->
+                <!-- Taille des polices (17px sur desktop) rigoureusement respectée pour offrir la lecture ultra aérée de l'image -->
+                <p class="text-[17px] text-[#f4f7f6] leading-relaxed mb-10 md:max-w-[550px] font-normal tracking-[0.2px]">
+                    Le dispositif des <strong class="text-white font-semibold">Certificats d'Économies d'Énergie (CEE)</strong> combiné à MaPrimeRénov' vous permet d'isoler votre logement pour seulement 1€ de reste à charge. Combles, murs, planchers : tout est pris en charge.
+                </p>
+
+               
+                
+            </div>
+        </div>
+    </main>
+
+<!-- Section : Pourquoi Isoler en 2026 ? -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-4xl mx-auto px-6">
+            
+            <!-- Zone Titre et Introduction Textuelle -->
+            <div class="mb-14">
+                <h2 class="font-serif text-[32px] md:text-[36px] font-bold text-gray-900 mb-8 tracking-tight">
+                    Pourquoi Isoler Votre Logement en 2026 ?
+                </h2>
+                
+                <div class="space-y-5 text-[15px] md:text-[16px] text-gray-500 leading-relaxed font-normal tracking-[0.1px]">
+                    <p>
+                        En France, <strong class="text-gray-900">30% des déperditions thermiques</strong> se font par le toit, <strong class="text-gray-900">25% par les murs</strong> et <strong class="text-gray-900">10% par le plancher bas</strong>. Sans isolation performante, vous chauffez littéralement l'extérieur et gaspillez jusqu'à 65% de votre énergie.
+                    </p>
+                    <p>
+                        Avec la hausse continue des prix de l'énergie en 2026 (+12% en moyenne), une bonne isolation est devenue le <strong class="text-gray-900">premier investissement rentable</strong> pour votre logement. Et grâce aux aides, cet investissement ne vous coûte que 1€.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grille de 3 Cartes de Caractéristiques (Left-Aligned Design) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                
+                <!-- Carte 1 : Combles perdus -->
+                <div class="bg-white rounded-[18px] p-8 md:p-9 shadow-[0_8px_40px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col items-start transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_45px_rgba(0,0,0,0.06)] group">
+                    <!-- Icone (Thermomètre Stylisé) -->
+                    <div class="text-[#156c40] mb-5">
+                        <svg class="w-[34px] h-[34px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6v7.712A2.999 2.999 0 0 1 12 19a3 3 0 0 1-1.5-5.288V6a1.5 1.5 0 0 1 3 0Zm-3-1.5a3 3 0 1 1 6 0v7a6 6 0 1 1-12 0v-7a3 3 0 0 1 3-3Zm0 1.5v6M9 4.5v3"></path>
+                        </svg>
+                    </div>
+                    <!-- Contenu textuel carte -->
+                    <h4 class="font-serif font-bold text-gray-900 text-[18px] mb-3 group-hover:text-brand-orange transition-colors">
+                        Combles perdus
+                    </h4>
+                    <p class="text-[13px] md:text-[14px] text-gray-500 leading-[1.6]">
+                        30% des pertes de chaleur passent par le toit. L'isolation par soufflage est rapide et efficace.
+                    </p>
+                </div>
+
+                <!-- Carte 2 : Murs extérieurs -->
+                <div class="bg-white rounded-[18px] p-8 md:p-9 shadow-[0_8px_40px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col items-start transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_45px_rgba(0,0,0,0.06)] group">
+                    <!-- Icone (Maison / Murs) -->
+                    <div class="text-[#156c40] mb-5">
+                        <svg class="w-[34px] h-[34px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.592 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path>
+                        </svg>
+                    </div>
+                    <!-- Contenu textuel carte -->
+                    <h4 class="font-serif font-bold text-gray-900 text-[18px] mb-3 group-hover:text-brand-orange transition-colors">
+                        Murs extérieurs
+                    </h4>
+                    <p class="text-[13px] md:text-[14px] text-gray-500 leading-[1.6]">
+                        ITE ou ITI : deux techniques pour supprimer les ponts thermiques et améliorer le DPE.
+                    </p>
+                </div>
+
+                <!-- Carte 3 : Plancher bas -->
+                <div class="bg-white rounded-[18px] p-8 md:p-9 shadow-[0_8px_40px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col items-start transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_45px_rgba(0,0,0,0.06)] group">
+                    <!-- Icone (Flocon / Température du sol) -->
+                    <div class="text-[#156c40] mb-5">
+                        <!-- Design personnalisé en étoile 8 branches type flocon / givre d'isolation plancher -->
+                        <svg class="w-[34px] h-[34px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M5 16l14-8M5 8l14 8M16 19.34L12 17M12 17l-4 2.34M19.34 8L17 12l2.34 4M4.66 8 7 12l-2.34 4M12 7l-4-2.34M12 7l4-2.34"></path>
+                        </svg>
+                    </div>
+                    <!-- Contenu textuel carte -->
+                    <h4 class="font-serif font-bold text-gray-900 text-[18px] mb-3 group-hover:text-brand-orange transition-colors">
+                        Plancher bas
+                    </h4>
+                    <p class="text-[13px] md:text-[14px] text-gray-500 leading-[1.6]">
+                        Isoler le sol au-dessus d'un vide sanitaire ou d'une cave pour un confort optimal.
+                    </p>
+                </div>
+
+            </div>
+            
+        </div>
+    </section>
+
+
+<!-- Section 1 : Conditions d'Éligibilité Isolation à 1€ en 2026 -->
+    <section class="py-24 bg-[#eff4f2]">
+        <div class="max-w-4xl mx-auto px-6 text-center md:text-left">
+            
+            <!-- En-tête -->
+            <div class="mb-10 text-center">
+                <h2 class="font-serif text-[32px] md:text-[36px] font-bold text-gray-900 mb-4 tracking-tight">
+                    Conditions d'Éligibilité Isolation à 1€ en 2026
+                </h2>
+                <p class="text-gray-500 text-[15px]">
+                    Les critères ont évolué en 2026 pour rendre l'aide accessible à un maximum de ménages français.
+                </p>
+            </div>
+
+            <!-- Grande Carte Blanche des conditions -->
+            <div class="bg-white border border-gray-100 rounded-[20px] p-8 md:p-10 mb-6 shadow-[0_8px_30px_rgba(0,0,0,0.02)]">
+                
+                <!-- Titre Interne (Critères) -->
+                <h3 class="flex items-center gap-3 text-[#1a6439] font-bold text-[16px] md:text-[17px] mb-8">
+                    <svg class="w-6 h-6 text-[#2a8b64]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                    Critères d'éligibilité :
+                </h3>
+                
+                <!-- Liste avec puces -->
+                <ul class="space-y-4 text-left">
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#2a8b64] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="text-gray-600 text-[13.5px] md:text-[14px] leading-relaxed font-medium">Être propriétaire ou locataire (avec accord du propriétaire) d'un logement de plus de 2 ans</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#2a8b64] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="text-gray-600 text-[13.5px] md:text-[14px] leading-relaxed font-medium">Le logement doit être votre résidence principale en France métropolitaine</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#2a8b64] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="text-gray-600 text-[13.5px] md:text-[14px] leading-relaxed font-medium">Vos revenus ne dépassent pas les plafonds MaPrimeRénov' 2026 (barème Bleu, Jaune ou Violet)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#2a8b64] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="text-gray-600 text-[13.5px] md:text-[14px] leading-relaxed font-medium">Les combles, murs ou planchers ne doivent pas avoir été isolés récemment (moins de 10 ans)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#2a8b64] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="text-gray-600 text-[13.5px] md:text-[14px] leading-relaxed font-medium">Les travaux doivent être réalisés par un professionnel certifié RGE</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#2a8b64] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="text-gray-600 text-[13.5px] md:text-[14px] leading-relaxed font-medium">La surface à isoler doit être supérieure à 30 m² pour les combles perdus</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Bloc "Nouveauté 2026" / Annonce Gouvernementale -->
+            <div class="bg-[#f0f6ec] border border-[#a2d398] rounded-[16px] p-7 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-3">
+                    <!-- Icone Etincelles jaune clair/doré -->
+                    <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.646 2.146a.5.5 0 0 1 .708 0l1.323 1.323c.31.31.758.397 1.15.228l1.795-.773a.5.5 0 0 1 .656.656l-.773 1.795a1.25 1.25 0 0 0 .228 1.15l1.323 1.323a.5.5 0 0 1 0 .708l-1.323 1.323c-.31.31-.397.758-.228 1.15l.773 1.795a.5.5 0 0 1-.656.656l-1.795-.773a1.25 1.25 0 0 0-1.15.228l-1.323 1.323a.5.5 0 0 1-.708 0l-1.323-1.323a1.25 1.25 0 0 0-1.15-.228l-1.795.773a.5.5 0 0 1-.656-.656l.773-1.795a1.25 1.25 0 0 0-.228-1.15l-1.323-1.323a.5.5 0 0 1 0-.708l1.323-1.323a1.25 1.25 0 0 0 .228-1.15l-.773-1.795a.5.5 0 0 1 .656-.656l1.795.773a1.25 1.25 0 0 0 1.15-.228l1.323-1.323Z"/>
+                    </svg>
+                    <span class="font-bold text-[#1a6439] text-[15px] font-serif tracking-wide">Nouveautés 2026 :</span>
+                </div>
+                <p class="text-[13.5px] text-[#425d4c] leading-relaxed text-left font-medium">
+                    Le barème <strong class="text-[#1a6439] font-bold">MaPrimeRénov' Violet</strong> a été ajouté en 2026, permettant aux ménages à revenus intermédiaires de bénéficier également du reste à charge à 1€ pour l'isolation des combles. Les locataires peuvent désormais faire la demande directement, simplifiant considérablement les démarches.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 2 : Économies Réelles Après Isolation -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            
+            <h2 class="font-serif text-[32px] md:text-[36px] font-bold text-gray-900 mb-14 tracking-tight">
+                Économies Réelles Après Isolation
+            </h2>
+
+            <!-- Grille de 3 mini-tableaux de tarifs -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                
+                <!-- Tuile 1 : Combles perdus -->
+                <div class="border border-gray-200 rounded-[14px] p-8 flex flex-col items-center shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="font-serif font-bold text-[16px] text-gray-900 mb-5 pb-4 border-b border-gray-100 w-full text-center">Combles perdus</h4>
+                    <div class="text-[12px] text-gray-500 uppercase font-semibold tracking-wider mb-1">Avant : <span class="line-through decoration-red-400/50">1 800€/an</span></div>
+                    <div class="text-[18px] text-gray-900 font-bold mb-4">Après : 1 260€/an</div>
+                    
+                    <div class="mt-auto pt-2">
+                        <span class="inline-block bg-[#F6871F] text-white text-[12px] font-bold px-4 py-1.5 rounded-full whitespace-nowrap">
+                            -30% soit 540€/an
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tuile 2 : Murs par l'extérieur -->
+                <div class="border border-gray-200 rounded-[14px] p-8 flex flex-col items-center shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="font-serif font-bold text-[16px] text-gray-900 mb-5 pb-4 border-b border-gray-100 w-full text-center">Murs par l'extérieur</h4>
+                    <div class="text-[12px] text-gray-500 uppercase font-semibold tracking-wider mb-1">Avant : <span class="line-through decoration-red-400/50">2 200€/an</span></div>
+                    <div class="text-[18px] text-gray-900 font-bold mb-4">Après : 1 540€/an</div>
+                    
+                    <div class="mt-auto pt-2">
+                        <span class="inline-block bg-[#F6871F] text-white text-[12px] font-bold px-4 py-1.5 rounded-full whitespace-nowrap">
+                            -30% soit 660€/an
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tuile 3 : Plancher bas -->
+                <div class="border border-gray-200 rounded-[14px] p-8 flex flex-col items-center shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="font-serif font-bold text-[16px] text-gray-900 mb-5 pb-4 border-b border-gray-100 w-full text-center">Plancher bas</h4>
+                    <div class="text-[12px] text-gray-500 uppercase font-semibold tracking-wider mb-1">Avant : <span class="line-through decoration-red-400/50">1 500€/an</span></div>
+                    <div class="text-[18px] text-gray-900 font-bold mb-4">Après : 1 350€/an</div>
+                    
+                    <div class="mt-auto pt-2">
+                        <span class="inline-block bg-[#F6871F] text-white text-[12px] font-bold px-4 py-1.5 rounded-full whitespace-nowrap">
+                            -10% soit 150€/an
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 3 : Bandeau de conclusion (Urgence/Action) -->
+    <!-- Fond vert forêt puissant pour bloquer le regard en bas de page -->
+    <section class="py-24 bg-[#2b785d]">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col items-center text-center">
+            
+            <!-- Bouclier Orange -->
+            <div class="mb-5">
+                <svg class="w-[52px] h-[52px] text-[#F6871F] drop-shadow-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"></path>
+                </svg>
+            </div>
+
+            <!-- Titre Principal de CTA -->
+            <h2 class="font-serif text-[28px] md:text-[38px] font-bold text-white mb-6 tracking-tight drop-shadow-sm leading-tight">
+                Vous Avez Probablement Droit à l'Isolation à 1€
+            </h2>
+
+            <!-- Explications secondaires -->
+            <p class="text-[14px] md:text-[15.5px] text-[#d6ece4] leading-relaxed mb-10 max-w-[700px] font-medium tracking-[0.2px]">
+                <strong class="text-white font-bold text-[16px]">9 propriétaires sur 10</strong> remplissent les conditions pour bénéficier de l'isolation à 1€. Le test est gratuit et sans engagement. Ne laissez pas cette opportunité passer !
+            </p>
+
+
+        </div>
+    </section>
+
+     <!-- Footer (Pied de page complet et élégant) -->
+    <footer class="bg-[#121b21] pt-16 pb-8 border-t-[6px] border-[#0a0f12]">
+        <div class="max-w-6xl mx-auto px-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-sm text-gray-400">
+                
+                <!-- Colonne 1: Marque -->
+                <div class="space-y-4">
+                    <h3 class="text-white font-serif text-2xl font-bold tracking-tight mb-2">
+                        Éco-Rénov
+                    </h3>
+                    <p class="leading-relaxed text-[13px]">
+                        Spécialiste de la rénovation énergétique. Nous accompagnons les ménages français dans la transition écologique grâce aux aides de l'État (MaPrimeRénov', CEE).
+                    </p>
+                </div>
+
+                <!-- Colonne 2: Liens utiles -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-6 font-serif">Nos Solutions</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gray-700"></span> Pompe à Chaleur à 1€
+                        </a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gray-700"></span> Isolation à 1€
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3: Contact -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-6 font-serif">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex flex-col items-start gap-1">
+                            <span class="text-gray-500 text-[10px] uppercase font-bold tracking-wider">Téléphone</span>
+                            <span class="text-white font-medium">01 23 45 67 89</span>
+                        </li>
+                        <li class="flex flex-col items-start gap-1">
+                            <span class="text-gray-500 text-[10px] uppercase font-bold tracking-wider">Email</span>
+                            <span class="text-white">contact@eco-renov.fr</span>
+                        </li>
+                        <li class="flex flex-col items-start gap-1">
+                            <span class="text-gray-500 text-[10px] uppercase font-bold tracking-wider">Adresse</span>
+                            <span class="text-gray-400">Paris, France</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4: Légal -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-6 font-serif">Mentions Légales</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2">Politique de confidentialité</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2">Conditions générales</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2">Mentions légales</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2">Gestion des cookies</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+
+            <!-- Trait de séparation horizontal pour le copyright -->
+            <div class="border-t border-white/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 Éco-Rénov France — Tous droits réservés.</p>
+                <div class="mt-2 md:mt-0 flex space-x-4">
+                    <p class="opacity-70">Design fidèlement recréé en HTML/TailwindCSS.</p>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
